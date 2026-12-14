@@ -2,7 +2,7 @@
 
 수신기를 무선으로 조종하고, 폰 AR로 방 지도를 만들며, 여러 자리에서 잰 결과를 합친 카메라 방향과 의심 구역을 AR 화면에 보여 주는 앱입니다.
 
-> 상태(2026-12-02): **명세 단계.** 시험실 밖의 다가가 재기(다음 자리 안내 · 멈춤 규칙), 폰 AR로 잰 수신기 자세 전달, 3차원 결과 표시, 끄기 명령을 스펙과 주소 계약에 넣었습니다. 작업 기준은 [docs/AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md), 지금 고른 설계는 [docs/현재_방향.md](https://github.com/DeteCam/docs/blob/main/현재_방향.md)입니다.
+> 상태(2026-12-02): **명세 단계.** 시험실 밖의 다가가 재기(다음 자리 안내 · 멈춤 규칙), 폰 AR로 잰 수신기 자세 전달, 3차원 결과 표시, 끄기 명령을 스펙과 API 계약에 넣었습니다. 작업 기준은 [docs/AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md), 지금 고른 설계는 [docs/현재_방향.md](https://github.com/DeteCam/docs/blob/main/현재_방향.md)입니다.
 
 ## 기능
 
@@ -25,7 +25,7 @@
 
 ## 문서
 
-- [`docs/주소 계약.md`](docs/주소%20계약.md) — 앱 ↔ 수신기 주고받는 내용(API)
+- [`docs/앱_수신기_API_계약.md`](docs/앱_수신기_API_계약.md) — 앱 ↔ 수신기 주고받는 내용(API)
 - [`specs/001-receiver-control/spec.md`](specs/001-receiver-control/spec.md) — 수신기 조종과 측정 안내
-- [`specs/002-ar-opa-and-display/spec.md`](specs/002-ar-opa-and-display/spec.md) — 방 지도와 AR 표시
+- [`specs/002-room-map-and-ar-display/spec.md`](specs/002-room-map-and-ar-display/spec.md) — 방 지도와 AR 표시
 - 방향 · 위치 계산과 신뢰도 판정: [ai SPEC-002](https://github.com/DeteCam/ai/blob/main/specs/002-map-aware-direction/spec.md)
