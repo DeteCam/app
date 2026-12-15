@@ -2,7 +2,7 @@
 
 수신기를 무선으로 조종하고, 폰 AR로 방 지도를 만들며, 여러 자리에서 잰 결과를 합친 카메라 방향과 의심 구역을 AR 화면에 보여 주는 앱입니다.
 
-> 상태(2026-12-02): **명세 단계.** 시험실 밖의 다가가 재기(다음 자리 안내 · 멈춤 규칙), 폰 AR로 잰 수신기 자세 전달, 3차원 결과 표시, 끄기 명령을 스펙과 API 계약에 넣었습니다. 작업 기준은 [docs/AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md), 지금 고른 설계는 [docs/현재_방향.md](https://github.com/DeteCam/docs/blob/main/현재_방향.md)입니다.
+> 상태(2026-12-15): **명세 단계.** 시험실 밖의 다가가 재기(다음 자리 안내 · 멈춤 규칙), 폰 AR로 잰 수신기 자세 전달, 3차원 결과 표시, 끄기 명령을 스펙과 API 계약에 넣었습니다(12-02). 측정하는 동안 BLE를 끊는 순서(무선 침묵), 긴 내용을 나눠 보내는 규칙 초안, 서버에 점검을 올리는 스펙을 더했습니다(12-15). 작업 기준은 [docs/AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md), 지금 고른 설계는 [docs/현재_방향.md](https://github.com/DeteCam/docs/blob/main/현재_방향.md)입니다.
 
 ## 기능
 
@@ -10,6 +10,7 @@
 2. **자리 등록과 측정**: 가구 위에 둔 수신기를 화면에서 찍어 위치 · 방향 · 기울기를 등록하고(삼각대 없음) 측정을 시작한다. 수신기는 머리를 0 · ±40° 세 자세로 끄덕이며 잰다.
 3. **다가가 재기 안내**: 시험실 밖에서는 벽 쪽 2자리를 잰 뒤, 추정 위치에서 0.5~1.3 m 떨어진 가구 위 자리를 AR로 보여 주고 그리로 옮겨 재게 한다. 추정이 자리 잡으면(0.3 m 안) 멈추라고 알린다. 자리마다 믿을 만한 정도도 보여 준다.
 4. **AR 표시**: 합친 위치(높이 포함)를 가장 믿을 만한 자리에서 바라본 방향 부채꼴과 3차원 의심 구역을 보여 준다. 시험실에서는 의심 책상 3곳을 표시한다. 결과는 "의심"으로 표시한다.
+5. **서버에 올리기**: 점검 기록을 폰에 먼저 저장하고, 점검을 마친 뒤 서버에 올린다. 서버나 인터넷이 없어도 점검은 끝까지 된다.
 
 사용자는 자리를 옮길 때만 움직이고, 재는 동안에는 돌아다니지 않는다. 폰은 방 지도를 만들 때, 자리를 등록할 때, 결과를 볼 때 쓴다. 점검하는 동안 폰의 Wi-Fi는 끄고 수신기와 BLE로만 주고받는다.
 
@@ -28,4 +29,5 @@
 - [`docs/앱_수신기_API_계약.md`](docs/앱_수신기_API_계약.md) — 앱 ↔ 수신기 주고받는 내용(API)
 - [`specs/001-receiver-control/spec.md`](specs/001-receiver-control/spec.md) — 수신기 조종과 측정 안내
 - [`specs/002-room-map-and-ar-display/spec.md`](specs/002-room-map-and-ar-display/spec.md) — 방 지도와 AR 표시
+- [`specs/003-server-sync/spec.md`](specs/003-server-sync/spec.md) — 서버에 점검 올리기와 모델 판 받기
 - 방향 · 위치 계산과 신뢰도 판정: [ai SPEC-002](https://github.com/DeteCam/ai/blob/main/specs/002-map-aware-direction/spec.md)
