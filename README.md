@@ -2,6 +2,8 @@
 
 수신기를 무선으로 조종하고, 폰 AR로 방 지도를 만들며, 여러 자리에서 잰 결과를 합친 카메라 방향과 의심 구역을 AR 화면에 보여 주는 앱입니다.
 
+앱의 측정 흐름이 왜 이런지(다가가 재기, 재는 동안 가만히 두기, 무선 침묵, 수신기 자세를 AR로 재기)는 [docs/지금_설계까지_온_길.md](https://github.com/DeteCam/docs/blob/main/지금_설계까지_온_길.md)에 설계가 지금에 이른 까닭과 함께 있습니다. 처음 온 AI 에이전트는 [docs/에이전트_길잡이.md](https://github.com/DeteCam/docs/blob/main/에이전트_길잡이.md)로 시작합니다.
+
 > 상태(2026-12-15): **명세 단계.** 시험실 밖의 다가가 재기(다음 자리 안내 · 멈춤 규칙), 폰 AR로 잰 수신기 자세 전달, 3차원 결과 표시, 끄기 명령을 스펙과 API 계약에 넣었습니다(12-02). 측정하는 동안 BLE를 끊는 순서(무선 침묵), 긴 내용을 나눠 보내는 규칙 초안, 서버에 점검을 올리는 스펙을 더했습니다(12-15). 작업 기준은 [docs/AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md), 지금 고른 설계는 [docs/현재_방향.md](https://github.com/DeteCam/docs/blob/main/현재_방향.md)입니다.
 
 ## 기능
