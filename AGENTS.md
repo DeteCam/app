@@ -1,12 +1,20 @@
-# AGENTS.md (app)
+# app 작업 규칙
 
-**작업 전에 [DeteCam/docs의 AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md)를 먼저 끝까지 읽는다.** 목표, 요구사항, 검증 규칙은 그 파일이 기준이다. 처음이면 [docs/에이전트_길잡이.md](https://github.com/DeteCam/docs/blob/main/에이전트_길잡이.md)(읽는 순서, 무엇을 어디서 찾나, 자주 하는 실수, 낱말)와 [docs/지금_설계까지_온_길.md](https://github.com/DeteCam/docs/blob/main/지금_설계까지_온_길.md)(설계가 지금에 이른 까닭)를 먼저 읽는다. 앱이 왜 다음 자리를 안내하는지(다가가 재기), 왜 재는 동안 사람이 움직이지 않고 블루투스까지 끊는지, 왜 삼각대 없이 수신기 자세를 AR로 재는지가 거기 있다.
+> **이 문서로 알 수 있는 것**: app 저장소에만 해당하는 규칙. 목표, 요구사항, 검증 · 문서 규칙은 [docs의 AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md)가 기준이다.
 
-이 저장소에만 해당하는 규칙:
+## 먼저 읽을 것
 
-1. 측정 중 사용자가 걸어 다니거나 폰을 들고 움직이게 하는 기능을 넣지 않는다(R3). 수신기는 1기이며 자리를 옮길 때만 사람이 움직인다.
-2. 좌석 배치도 · 응시자 자리 · 책상 좌표를 입력받는 기능을 넣지 않는다(R10). 책상 후보는 폰 AR이 현장에서 자동으로 찾는다.
-3. 결과는 "확정"이 아니라 "의심"과 믿을 만한 정도로 보여 준다. 의심 구역은 실제 카메라 포함률과 구역 크기를 함께 평가한다(AGENTS.md 7.4).
-4. 앱과 수신기는 [`docs/앱_수신기_API_계약.md`](docs/앱_수신기_API_계약.md)에 적은 주소로만 주고받는다. 주소를 바꾸면 계약 문서와 receiver 쪽을 같은 변경에서 고친다.
+1. [docs README](https://github.com/DeteCam/docs/blob/main/README.md): 무엇을 만들고 어디까지 왔나
+2. [docs AGENTS.md](https://github.com/DeteCam/docs/blob/main/AGENTS.md): 목표와 지킬 것
+3. [할 일](https://github.com/DeteCam/docs/blob/main/할_일.md): 지금 할 일과 기다리는 것
+4. [설계 한눈에](https://github.com/DeteCam/docs/blob/main/design/설계_한눈에.md): 앱이 왜 다음 자리를 안내하고, 재는 동안 연결을 끊는지
+5. 이 저장소의 [README](README.md)와 [앱과 수신기의 API 계약](docs/앱_수신기_API_계약.md)
+
+## 이 저장소의 규칙
+
+1. **재는 동안 사용자를 움직이게 하지 않는다(R3).** 걷거나 폰을 들고 움직이는 기능을 넣지 않는다. 사람은 수신기를 옮길 때만 움직인다.
+2. **좌석 정보를 입력받지 않는다(R10).** 배치도, 응시자 자리, 책상 좌표가 그 예다. 책상 후보는 폰 AR이 현장에서 자동으로 찾는다.
+3. **결과는 "확정"이 아니라 "의심"으로 보여 준다.** 얼마나 믿을 만한지도 함께 보여 준다. 의심 구역은 실제 카메라를 포함한 비율과 구역의 크기를 함께 평가한다.
+4. 앱과 수신기는 [API 계약](docs/앱_수신기_API_계약.md)에 적은 주소로만 주고받는다. 계약을 바꾸면 receiver 쪽도 함께 고친다.
 5. 실측하지 않은 정확도 숫자를 화면이나 문서에 넣지 않는다.
-6. 커밋 · PR에 AI 도구 흔적을 남기지 않는다.
+6. 커밋과 PR에 AI 도구 흔적을 남기지 않는다.
