@@ -64,4 +64,4 @@
 
 - **사용자가 확인한 결과(찾음 / 아님 / 모름)를 입력받는 화면.** 아직 어느 스펙에도 없다.
 - **같은 방의 지난 점검을 앱에서 견주어 보일지.** 1차 · 2차 범위에는 넣지 않았다. 점검마다 AR 좌표가 달라 좌표를 맞추는 방법도 필요하다.
-- **모델 파일의 크기 한도와 형식.** 한도는 U31에서 잰 속도로 정한다(초안 512 kB, 10 kB/s면 약 51초). 형식은 [ai SPEC-001](https://github.com/DeteCam/ai/blob/main/specs/001-camera-classifier/spec.md)에서 정한다.
+- **모델 파일의 크기 한도.** U31에서 잰 속도로 정한다. 초안은 512 kB이고, base64로 바꿔 보내면 10 kB/s로 약 68초다(계산값). 형식은 결정 트리를 적은 JSON으로 정했다([ai SPEC-001](https://github.com/DeteCam/ai/blob/main/specs/001-camera-classifier/spec.md) 4절).
