@@ -7,7 +7,7 @@
 
 ## 1. 점검 한 건을 끝까지 잇기
 
-**첫 목표다.** 수신기 없이 지금 시작할 수 있다. 아래 일곱 가지를 차례로 한다. 가짜 수신기는 [receiver의 할 일](https://github.com/DeteCam/receiver/blob/main/specs/002-switch-ring-receiver/tasks.md)에, 로컬 서버는 [서버 폴더](https://github.com/DeteCam/docs/tree/main/specs/001-server-cloud)의 `tasks.md`에 있다. 둘 다 없어도 앞의 두 가지는 할 수 있다.
+**첫 목표다.** 수신기 없이 지금 시작할 수 있다. 아래 일곱 가지를 차례로 한다. 가짜 수신기는 만들어져 있고 켜는 법은 [데몬 안내](https://github.com/DeteCam/receiver/blob/main/daemon/README.md)에, 로컬 서버는 [서버 폴더](https://github.com/DeteCam/docs/tree/main/specs/001-server-cloud)의 `tasks.md`에 있다. 둘 다 없어도 앞의 두 가지는 할 수 있다.
 
 **끝**: 가짜 수신기에 붙어 측정부터 결과까지 마친 점검 한 건이 로컬 서버의 점검 목록에 보인다.
 
