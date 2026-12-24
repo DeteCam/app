@@ -15,11 +15,11 @@
 | 필드 | JSON | 뜻 |
 |---|---|---|
 | 일련번호 | `serial` | 수신기마다 하나 |
-| 펌웨어 판 | `firmware` | CM4 데몬 `daemon`과 Pico `pico`의 버전 |
+| 펌웨어 판 | `firmware` | CM4 데몬 `daemon`과 Pico `pico`의 버전. Pico가 답하지 않으면 `pico`는 `null` |
 | 켜진 시간 | `uptime_s` | 데몬이 시작한 뒤 지난 시간(초). 데몬만 다시 켜져도 점검을 잃으므로 CM4가 켜진 시간이 아니다 |
 | 전압 상태 | `throttled` | CM4의 전압 부족 기록(`vcgencmd get_throttled` 값) |
 | 부품 상태 | `ax210`, `switch`, `nod` | AX210, 안테나 스위치, 머리 구동의 상태. `ok`(정상) 또는 `fault`(이상) |
-| 머리 각도 | `nod_angle` | 기울기 센서(ADXL345)로 읽은 각도 |
+| 머리 각도 | `nod_angle` | 기울기 센서(ADXL345)로 읽은 각도. Pico가 답하지 않으면 `null` |
 | 판별 모델 | `model` | 버전과 sha256. 아직 받은 모델이 없으면 `null` |
 | 보정표 | `calibration` | 가진 보정표의 목록. 대역, 채널, 놓는 면마다 하나다. 없으면 빈 목록 |
 
@@ -29,6 +29,7 @@
  "calibration": [{"band": "2.4", "channels": [1], "surface": "dielectric", "version": "1", "sha256": "..."}]}
 ```
 
+- Pico가 답하지 않으면 `switch`와 `nod`도 `fault`가 된다. 이때도 필드는 빼지 않는다. 앱은 `null`을 그대로 서버에 올려 고장 난 채 마친 점검도 남긴다.
 - 보정표 하나에는 대역 `band`, 그 표를 쓰는 채널 `channels`, 놓는 면 `surface`(7절의 값), `version`, `sha256`이 있다.
 - 보조배터리 잔량은 없다. 배터리와 데이터 선이 없어 읽을 수 없다. 점검 전에 배터리의 표시등을 본다.
 
