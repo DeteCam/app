@@ -52,7 +52,7 @@ R로 시작하는 번호는 [docs AGENTS.md](https://github.com/DeteCam/docs/blo
 - 놓인 곳은 가구 위인가 벽 거치대인가, 놓인 면은 유전체인가 금속인가.
 - 자세는 받침 앞면의 ArUco 표식 두 장을 찍어 구한다. 표식은 DICT_4X4_50의 ID 10 · 11, 한 변 18 mm, 중심 간격 135 mm다. 좌표계는 receiver의 [표식 배치 파일](https://github.com/DeteCam/receiver/blob/main/hardware/ar_markers/ar_marker_layout.json)을 따른다.
 - 정확도의 기준은 [SPEC-002](../002-room-map-and-ar-display/spec.md) FR-2에 있다. 실물 정확도는 아직 모른다(U21).
-- 찍는 조건의 시작값은 0.5 m 안에서, 30 ~ 45° 비스듬히, 고해상도로 여러 장을 찍어 평균하는 것이다.
+- 찍는 조건의 시작값은 0.5 m 안에서, 카메라가 주는 가장 큰 그림으로, 여러 장을 찍어 평균하는 것이다. 계산으로는 이때 한 장의 방향 오차가 0.4°다. 정면이든 45° 비스듬하든 비슷하다. 설정과 계산 조건은 [계획](plan.md) 3.1절에 있다.
 
 **FR-5 측정.** 한 자리 측정을 시작하고, 실패하면 이유를 보여 준다.
 

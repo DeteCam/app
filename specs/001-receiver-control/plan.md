@@ -43,13 +43,36 @@ specs/                      스펙, 계획, 할 일
 | 인터넷이 될 때 올리기 | WorkManager | |
 | 서버와 주고받는 코드 | 서버의 OpenAPI 문서 [`openapi.json`](https://github.com/DeteCam/server/blob/main/openapi.json)에서 만든다. 만드는 도구는 시작할 때 정함 | 웹 화면과 같은 문서를 쓴다 |
 | BLE | 시작할 때 정함 | 측정마다 끊겼다 다시 붙는 것을 견디는지 |
-| ArUco 표식 읽기 | 시작할 때 정함 | DICT_4X4_50을 읽고 네 모서리의 좌표를 내는지 |
+| ArUco 표식 읽기 | 시작할 때 정함 | DICT_4X4_50을 읽고 네 모서리의 좌표를 내는지. 3.1절의 설정을 바꿀 수 있는지 |
 | 책상 후보를 찾을 사람 인식 | 시작할 때 정함 | 인터넷 없이 폰 안에서 도는지 |
 | 화면 | 시작할 때 정함 | |
 
 - Kotlin, ARCore, Room, WorkManager, OpenAPI는 [서버 스펙](https://github.com/DeteCam/docs/blob/main/specs/001-server-cloud/spec.md) 2절에서 정했다.
 - **버전은 모두 시작할 때 정한다.** 첫 커밋에서 한 번 고정하고 이 표에 적는다.
 - 시험에 쓸 폰은 ARCore와 BLE가 모두 되는 것이어야 한다. 기종을 정하면 여기에 적는다.
+
+### 3.1 표식을 읽는 설정
+
+표식이 18 mm로 작아서, 카메라와 OpenCV를 기본 설정 그대로 쓰면 방향이 목표 1.5°를 넘기 쉽다. 아래 셋을 바꾼다.
+
+| 설정 | 기본값 | 우리 값 |
+|---|---|---|
+| ARCore가 앱에 주는 그림의 크기 | 가장 작은 것(640 × 480)일 수 있다 | 가장 큰 것(대개 1920 × 1080). [카메라 설정](https://developers.google.com/ar/develop/java/camera-configs)에서 고른다 |
+| ARCore의 초점 | [고정](https://developers.google.com/ar/reference/java/com/google/ar/core/Config.FocusMode). 가까운 표식이 흐릴 수 있다 | 표식을 찍는 동안만 `AUTO`. 끝나면 되돌린다 |
+| OpenCV의 모서리 다듬기 | 끔 | `cornerRefinementMethod = CORNER_REFINE_SUBPIX`, `relativeCornerRefinmentWinSize = 0.7`, `cornerRefinementWinSize = 10` |
+
+한 장을 찍었을 때 방향 오차의 크기(rms, **계산값**)는 아래와 같다. 괄호는 두 표식을 모두 읽은 비율이고, 없으면 95% 이상이다.
+
+| 그림의 너비 | 0.3 m | 0.5 m | 0.7 m | 1.0 m |
+|---|---|---|---|---|
+| 1920 | 0.1° | 0.4° | 0.7° | 1.5° (82%) |
+| 1280 | 0.3° | 0.7° | 1.5° (80%) | 4.1° (10%) |
+| 640 | 0.8° (75%) | 2.7° (8%) | 못 읽음 | 못 읽음 |
+| 1920, 모서리 다듬기를 끔 | 0.6° | 1.2° | 2.1° | 3.8° (82%) |
+
+- 받침을 0 · 15 · 30 · 45° 돌려 놓고 40장씩 계산해, 가장 나쁜 각도의 값을 적었다. 손떨림, 흐림, 잡음은 넣었다.
+- 렌즈가 휘게 찍는 것, 종이가 들뜬 것, 반사, AR의 좌표가 흘러가는 것은 넣지 않았다. 실물은 이보다 나쁠 것이다. 그래서 종이 표식 시험(U21)을 먼저 한다.
+- 계산하는 프로그램은 receiver의 [`check_marker_reading.py`](https://github.com/DeteCam/receiver/blob/main/hardware/ar_markers/check_marker_reading.py)다.
 
 ## 4. 만드는 순서
 
