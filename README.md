@@ -50,6 +50,7 @@ DeteCam은 방에 숨은 Wi-Fi 카메라를 찾는 졸업작품입니다. 이 �
 | [SPEC-001 수신기 조종과 측정 안내](specs/001-receiver-control/spec.md) | 연결, 자리 등록, 측정, 근접 측정 안내를 만들 때 |
 | [SPEC-002 방 지도와 AR 표시](specs/002-room-map-and-ar-display/spec.md) | ARCore 화면을 만들 때 |
 | [SPEC-003 서버에 점검 올리기](specs/003-server-sync/spec.md) | 저장, 로그인, 올리기, 모델 받기를 만들 때 |
+| [server README](https://github.com/DeteCam/server/blob/main/README.md) | 서버를 내 컴퓨터에서 켤 때, 폰에서 붙을 때 |
 | [서버의 스펙, 계획, 할 일](https://github.com/DeteCam/docs/tree/main/specs/001-server-cloud) | 서버와 잇는 코드를 짤 때 |
 
 - 왜 이렇게 재는지는 [결정과 근거](https://github.com/DeteCam/docs/blob/main/design/결정과_근거.md)에 있습니다.
